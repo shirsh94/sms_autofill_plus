@@ -8,10 +8,10 @@ import 'package:pigeon/pigeon.dart';
   cppSourceOut: 'windows/messages.g.cpp',
   kotlinOut: 'android/src/main/kotlin/com/shirsh94/smsotpautofill/Messages.g.kt',
   kotlinOptions: KotlinOptions(),
-  swiftOut: 'ios/Classes/Messages.g.swift',
+  // iOS SPM allows a single language per target. Prefer Swift (Flutter first-party
+  // pattern) — do not also emit objcHeaderOut/objcSourceOut into the same Sources/.
+  swiftOut: 'ios/sms_autofill_plus/Sources/sms_autofill_plus/Messages.g.swift',
   swiftOptions: SwiftOptions(),
-  objcHeaderOut: 'ios/Classes/Messages.g.h',
-  objcSourceOut: 'ios/Classes/Messages.g.m',
 ))
 
 enum AutofillStrategy {
